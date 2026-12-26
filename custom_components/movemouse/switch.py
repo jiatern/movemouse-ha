@@ -41,14 +41,8 @@ class DaySwitch(MoveMouseEntity, SwitchEntity):
     def is_on(self):
         return self._day in self.coordinator.data["active_days"]
 
-    async def _set(self, on):
-        days = set(self.coordinator.data["active_days"]) - {self._day}
-        if on:
-            days.add(self._day)
-        await self.coordinator.set_config(ACTIVE_DAYS=sorted(days))  # server re-orders MON..SUN
-
     async def async_turn_on(self, **kwargs):
-        await self._set(True)
+        await self.coordinator.set_day(self._day, True)
 
     async def async_turn_off(self, **kwargs):
-        await self._set(False)
+        await self.coordinator.set_day(self._day, False)
